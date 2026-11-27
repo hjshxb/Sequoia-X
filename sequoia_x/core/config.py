@@ -36,7 +36,7 @@ class Settings(BaseSettings):
 
     # ── 股票池精筛（全部可选，不配置即不过滤）──
     # 1) 估值
-    # 流通市值区间，单位：亿元。例如 min=100 表示只看 100 亿以上流通盘
+    # 流通市值区间，单位：亿元。例如 min=50 表示只看 50 亿以上流通盘
     min_market_cap: float | None = None
     max_market_cap: float | None = None
     # 市盈率(TTM)区间。亏损股市盈率为负，设 min_pe=0 即可排除亏损股
