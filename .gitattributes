@@ -21,9 +21,22 @@
 #   git diff --ignore-cr-at-eol --numstat  # 无输出 ⇒ 剩余差异全是行尾符，不是真改动
 #   git -c core.autocrlf=false checkout HEAD -- scripts/   # 按 LF 还原工作区
 #
-# 只锚定 .sh：Python 文件在 HEAD 里本来就混着 CRLF，强行统一会产生
-# 一批大文件的整体 diff，收益为零。代价是 `*.py` 没有 eol 属性，
-# Windows 侧 git 仍可能把 .py 的工作区文件转成 CRLF，需要时用上面第 3 条还原。
-*.sh text eol=lf
+# 2026-12-05 决策变更：原先只锚定 .sh（理由见上一版注释——怕产生大文件假 diff），
+# 但核查发现后果已经**固化进历史**：25 个 tracked 文件的 blob 本身就是 CRLF
+# （`git ls-files --eol` → i/crlf w/crlf，集中在 2026-09-20~09-24 的提交），
+# 不只是工作区瞬时污染。于是一次性归一为 LF，并给常用文本类型都加上 eol 属性，
+# 从此 Windows 侧 git 也不会再把它们转回 CRLF。
+# 归一提交的验证方式：`git diff --ignore-cr-at-eol --numstat` 无输出 ⇒ 零实质内容差异。
+*.sh   text eol=lf
+*.py   text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.md   text eol=lf
+*.cfg  text eol=lf
+*.ini  text eol=lf
+.gitignore text eol=lf
 # 这行让规则文件自己也不被转成 CRLF（属性文件若带 CR，个别 git 版本解析会出偏差）
 /.gitattributes text eol=lf
